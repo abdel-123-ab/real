@@ -1,0 +1,22 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "title": "Laptop",
+      "price": 800
+    },
+    {
+      "id": 2,
+      "title": "Phone",
+      "price": 400
+    },
+    {
+      "id": 3,
+      "title": "Headphones",
+      "price": 100
+    }
+  ],
+  "profile": {
+    "name": "Ahmad"
+  }
+}
