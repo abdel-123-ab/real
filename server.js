@@ -6,6 +6,17 @@ const middlewares = jsonServer.defaults();
 server.use(middlewares);
 server.use(jsonServer.bodyParser);
 
+// ترتيب الكائن ليبدأ بـ id قبل الحفظ
+server.use((req, res, next) => {
+  if (req.method === "POST") {
+    const { id, ...rest } = req.body;
+    if (id !== undefined) {
+      req.body = { id, ...rest };
+    }
+  }
+  next();
+});
+
 // 1. فحص البيانات وإرسال رسالة خطأ مخصصة من السيرفر (400)
 server.use((req, res, next) => {
   if (req.method === "POST" || req.method === "PUT") {
@@ -18,13 +29,6 @@ server.use((req, res, next) => {
       return res.status(400).json({ message: "السعر يجب أن يكون أكبر من صفر" });
     }
   }
-if (req.method === "POST") {
-  const { id, ...rest } = req.body;
-  if (id !== undefined) {
-    req.body = { id, ...rest };
-  }
-}
-  
   next();
 });
 
