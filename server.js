@@ -18,6 +18,13 @@ server.use((req, res, next) => {
       return res.status(400).json({ message: "السعر يجب أن يكون أكبر من صفر" });
     }
   }
+if (req.method === "POST") {
+  const { id, ...rest } = req.body;
+  if (id !== undefined) {
+    req.body = { id, ...rest };
+  }
+}
+  
   next();
 });
 
