@@ -6,13 +6,22 @@ const middlewares = jsonServer.defaults();
 server.use(middlewares);
 server.use(jsonServer.bodyParser);
 
-// ترتيب الكائن ليبدأ بـ id قبل الحفظ
+// توليد id رقمي متسلسل ووضعه في أول الكائن
 server.use((req, res, next) => {
   if (req.method === "POST") {
-    const { id, ...rest } = req.body;
-    if (id !== undefined) {
-      req.body = { id, ...rest };
+    // استخراج اسم المجموعة من الرابط (مثلاً: /products تصبح products)
+    const resource = req.path.replace(/^\//, "").split("/")[0];
+    const items = router.db.get(resource).value();
+
+    let nextId = 1;
+    if (Array.isArray(items) && items.length > 0) {
+      // البحث عن أكبر رقم id موجود حالياً وإضافة 1 له
+      const maxId = Math.max(...items.map((item) => Number(item.id) || 0));
+      nextId = maxId + 1;
     }
+
+    const { id, ...rest } = req.body;
+    req.body = { id: id !== undefined ? id : nextId, ...rest };
   }
   next();
 });
