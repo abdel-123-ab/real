@@ -46,13 +46,15 @@ router.render = (req, res) => {
   if (res.statusCode === 404) {
     return res.status(404).json({ message: "المنتج غير موجود في قاعدة البيانات" });
   }
-  res.jsonp(res.locals.data);
+ 
 
   if (req.method === "POST" && res.statusCode === 201) {
     return res.status(201).json({
       message: "تمت إضافة المنتج بنجاح",
       data: res.locals.data,
     });
+    
+    res.jsonp(res.locals.data);
 };
 
 server.use(router);
