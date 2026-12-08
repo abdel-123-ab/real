@@ -89,6 +89,7 @@ router.render = (req, res) => {
   if (req.method === "DELETE" && res.statusCode === 200) {
     return res.status(200).json({
       message: "تم حذف المنتج بنجاح",
+       data: res.locals.data,
     });
   }
 
