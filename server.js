@@ -6,7 +6,7 @@ const middlewares = jsonServer.defaults();
 server.use(middlewares);
 server.use(jsonServer.bodyParser);
 
-// 1. توليد id رقمي متسلسل ووضعه في أول الكائن عند الإضافة (POST)
+// 1. توليد id رقمي متسلسل ووضعه في أول الكائن عند الإضافة
 server.use((req, res, next) => {
   if (req.method === "POST") {
     const resource = req.path.replace(/^\//, "").split("/")[0];
@@ -42,7 +42,7 @@ server.use((req, res, next) => {
       return res.status(400).json({ message: "السعر يجب أن يكون أكبر من صفر" });
     }
 
-    // منع تكرار اسم المنتج عند الإضافة الجديدة (POST)
+    // منع تكرار اسم المنتج عند الإضافة الجديدة
     if (req.method === "POST") {
       const resource = req.path.replace(/^\//, "").split("/")[0];
       const items = router.db.get(resource).value() || [];
@@ -57,48 +57,39 @@ server.use((req, res, next) => {
   next();
 });
 
-// 3. تخصيص رسائل النجاح وأخطاء 404 و 500
+// 3. تخصيص رسائل النجاح والأخطاء (404, 500, 201, 200)
 router.render = (req, res) => {
-  // خطأ 404: العنصر غير موجود
   if (res.statusCode === 404) {
     return res.status(404).json({ message: "المنتج غير موجود في قاعدة البيانات" });
   }
-
-  // خطأ 500: مشكلة في السيرفر
   if (res.statusCode >= 500) {
     return res.status(500).json({ message: "حدث خطأ داخلي في السيرفر، يرجى المحاولة لاحقاً" });
   }
-
-  // نجاح الإضافة (POST -> 201): إرجاع الرسالة + بيانات المنتج الجديد لـ Redux
   if (req.method === "POST" && res.statusCode === 201) {
     return res.status(201).json({
       message: "تمت إضافة المنتج بنجاح",
       data: res.locals.data,
     });
   }
-
-  // نجاح التعديل (PUT أو PATCH -> 200)
   if ((req.method === "PUT" || req.method === "PATCH") && res.statusCode === 200) {
     return res.status(200).json({
       message: "تم تعديل المنتج بنجاح",
       data: res.locals.data,
     });
   }
-
-  // نجاح الحذف (DELETE -> 200)
   if (req.method === "DELETE" && res.statusCode === 200) {
     return res.status(200).json({
       message: "تم حذف المنتج بنجاح",
     });
   }
 
-  // في حالة GET (جلب البيانات) تُرجع المصفوفة كما هي
+  // في حالة GET تُرجع المصفوفة كما هي
   res.jsonp(res.locals.data);
 };
 
 server.use(router);
 
-// 4. تشغيل السيرفر على المنفذ المحلي أو المنفذ الذي يحدده Render
+// 4. تشغيل السيرفر
 const port = process.env.PORT || 3000;
 server.listen(port, () => {
   console.log(`JSON Server is running on port ${port}`);
