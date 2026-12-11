@@ -20,14 +20,6 @@ server.use((req, res, next) => {
 
     const { id, ...rest } = req.body;
     req.body = { id: id !== undefined ? id : nextId, ...rest };
-  } else if (req.method === "PUT" || req.method === "PATCH") {
-    const urlId = req.path.replace(/^\//, "").split("/")[1];
-    const { id, ...rest } = req.body;
-    const finalId = id !== undefined ? id : Number(urlId) || urlId;
-
-    if (finalId !== undefined && finalId !== "") {
-      req.body = { id: finalId, ...rest };
-    }
   }
   next();
 });
