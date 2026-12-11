@@ -67,6 +67,10 @@ server.use((req, res, next) => {
 
 // 3. تخصيص رسائل النجاح والأخطاء (404, 500, 201, 200)
 router.render = (req, res) => {
+console.log("Method:", req.method);
+  console.log("Path:", req.path);
+  console.log("Status:", res.statusCode);
+  
  if (res.statusCode === 404) {
     return res.json({ message: "المنتج غير موجود في قاعدة البيانات" });
   }
