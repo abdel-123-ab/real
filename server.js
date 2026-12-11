@@ -59,32 +59,32 @@ server.use((req, res, next) => {
 
 // 3. تخصيص رسائل النجاح والأخطاء (404, 500, 201, 200)
 router.render = (req, res) => {
-  if (res.statusCode === 404) {
-    return res.status(404).json({ message: "المنتج غير موجود في قاعدة البيانات" });
+ if (res.statusCode === 404) {
+    return res.json({ message: "المنتج غير موجود في قاعدة البيانات" });
   }
   if (res.statusCode >= 500) {
-    return res.status(500).json({ message: "حدث خطأ داخلي في السيرفر، يرجى المحاولة لاحقاً" });
+    return res.json({ message: "حدث خطأ داخلي في السيرفر، يرجى المحاولة لاحقاً" });
   }
   if (req.method === "POST" && res.statusCode === 201) {
-    return res.status(201).json({
+    return res.json({
       message: "تمت إضافة المنتج بنجاح",
       data: res.locals.data,
     });
   }
   if ((req.method === "PUT" || req.method === "PATCH") && res.statusCode === 200) {
-    return res.status(200).json({
+    return res.json({
       message: "تم تعديل المنتج بنجاح",
       data: res.locals.data,
     });
   }
   if (req.method === "DELETE" && res.statusCode === 200) {
-    return res.status(200).json({
+    return res.json({
       message: "تم حذف المنتج بنجاح",
     });
   }
 
   // في حالة GET تُرجع المصفوفة كما هي
-  res.jsonp(res.locals.data);
+  res.json(res.locals.data);
 };
 
 server.use(router);
