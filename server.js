@@ -96,7 +96,7 @@ console.log("Method:", req.method);
   }
 
   // في حالة GET تُرجع المصفوفة كما هي
- // res.json(res.locals.data);
+  res.json(res.locals.data);
 };
 
 server.use(router);
