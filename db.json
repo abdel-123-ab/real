@@ -16,7 +16,16 @@
       "price": 100
     }
   ],
-  "profile": {
-    "name": "Ahmad"
-  }
+  "users": [
+    {
+      "id": 1,
+      "email": "bigboss@hotmail.com",
+      "password": "123456"
+    },
+     {
+      "id": 2,
+      "email": "lok@hotmail.com",
+      "password": "654321"
+    },
+  ]
 }
