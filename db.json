@@ -1,31 +1,323 @@
 {
-  "products": [
-    {
-      "id": 1,
-      "title": "Laptop",
-      "price": 800
-    },
-    {
-      "id": 2,
-      "title": "Phone",
-      "price": 400
-    },
-    {
-      "id": 3,
-      "title": "Headphones",
-      "price": 100
-    }
-  ],
   "users": [
     {
-      "id": 1,
-      "email": "bigboss@hotmail.com",
-      "password": "123456"
+      "id": "U-001",
+      "username": "j.jansen",
+      "password": "welkom123",
+      "naam": "Jan Jansen",
+      "email": "j.jansen@realestatecare.nl",
+      "avatar": "/assets/avatars/jansen.png",
+      "rol": "inspecteur",
+      "twoFactorEnabled": true,
+      "twoFactorCode": "123456",
+      "voorkeuren": {
+        "thema": "licht",
+        "meldingenTonen": true,
+        "geluiden": true,
+        "taal": "nl"
+      }
     },
     {
-      "id": 2,
-      "email": "lok@hotmail.com",
-      "password": "654321"
+      "id": "U-002",
+      "username": "s.devries",
+      "password": "welkom123",
+      "naam": "Sanne de Vries",
+      "email": "s.devries@realestatecare.nl",
+      "avatar": "/assets/avatars/devries.png",
+      "rol": "inspecteur",
+      "twoFactorEnabled": true,
+      "twoFactorCode": "654321",
+      "voorkeuren": {
+        "thema": "donker",
+        "meldingenTonen": true,
+        "geluiden": false,
+        "taal": "nl"
+      }
     }
-  ]
+  ],
+
+  "huurders": [
+    { "id": "H-001", "naam": "Mohamed El Amrani", "email": "m.elamrani@example.nl", "telefoon": "06-12345678" },
+    { "id": "H-002", "naam": "Anna Bakker",       "email": "a.bakker@example.nl",  "telefoon": "06-23456789" },
+    { "id": "H-003", "naam": "Peter Willems",     "email": "p.willems@example.nl",  "telefoon": "06-34567890" }
+  ],
+
+  "panden": [
+    {
+      "id": "P-PERIM",
+      "omschrijving": "Galerijflat Perim (hoofdblok)",
+      "straat": "Perim",
+      "plaats": "Zaandam",
+      "type": "appartementencomplex",
+      "bouwjaar": 1967,
+      "bagPandId": "0479100000000143",
+      "aantalAdressen": 406,
+      "postcodeRange": ["1503 GA", "1503 GB", "1503 GC", "1503 GD", "1503 GE"],
+      "opdrachtgever": "Woningcorporatie Zaanstad"
+    },
+    {
+      "id": "P-102",
+      "omschrijving": "Eengezinswoning Kerkweg 22",
+      "straat": "Kerkweg",
+      "plaats": "Utrecht",
+      "type": "eengezinswoning",
+      "bouwjaar": 2004,
+      "bagPandId": null,
+      "aantalAdressen": 1,
+      "postcodeRange": ["3512 CD"],
+      "opdrachtgever": "Vastgoedontwikkelaar Van Dijk"
+    }
+  ],
+
+  "eenheden": [
+    {
+      "id": "E-PERIM-197",
+      "pandId": "P-PERIM",
+      "vboId": "0479010000026077",
+      "huisnummer": 197,
+      "aanduiding": "197",
+      "postcode": "1503 GB",
+      "plaats": "Zaandam",
+      "verdieping": 3,
+      "type": "appartement",
+      "huurderId": "H-001",
+      "status": "verhuurd"
+    },
+    {
+      "id": "E-PERIM-202",
+      "pandId": "P-PERIM",
+      "vboId": "0479010000026677",
+      "huisnummer": 202,
+      "aanduiding": "202",
+      "postcode": "1503 GC",
+      "plaats": "Zaandam",
+      "verdieping": 3,
+      "type": "appartement",
+      "huurderId": "H-002",
+      "status": "verhuurd"
+    },
+    {
+      "id": "E-PERIM-234",
+      "pandId": "P-PERIM",
+      "vboId": "0479010000026990",
+      "huisnummer": 234,
+      "aanduiding": "234",
+      "postcode": "1503 GD",
+      "plaats": "Zaandam",
+      "verdieping": 4,
+      "type": "appartement",
+      "huurderId": null,
+      "status": "leegstand"
+    },
+    {
+      "id": "E-102",
+      "pandId": "P-102",
+      "vboId": null,
+      "huisnummer": 22,
+      "aanduiding": null,
+      "postcode": "3512 CD",
+      "plaats": "Utrecht",
+      "verdieping": null,
+      "type": "eengezinswoning",
+      "huurderId": "H-003",
+      "status": "verhuurd"
+    }
+  ],
+
+  "rapportages": [
+    {
+      "id": "R-2024-001",
+      "pandId": "P-PERIM",
+      "eenheidId": "E-PERIM-197",
+      "huurderId": "H-001",
+      "inspecteurId": "U-001",
+      "status": "toegewezen",
+      "doel": ["schade", "onderhoud"],
+      "aangemaaktOp": "2024-11-01T09:00:00Z",
+      "deadline": "2024-11-15",
+      "uitgevoerdOp": null,
+      "notities": ""
+    },
+    {
+      "id": "R-2024-002",
+      "pandId": "P-PERIM",
+      "eenheidId": "E-PERIM-202",
+      "huurderId": "H-002",
+      "inspecteurId": "U-001",
+      "status": "uitgevoerd",
+      "doel": ["schade", "technische", "modificaties"],
+      "aangemaaktOp": "2024-10-20T08:30:00Z",
+      "deadline": "2024-10-30",
+      "uitgevoerdOp": "2024-10-28T14:15:00Z",
+      "notities": "Herinspectie na verbouwing keuken."
+    },
+    {
+      "id": "R-2024-003",
+      "pandId": "P-PERIM",
+      "eenheidId": null,
+      "huurderId": null,
+      "inspecteurId": "U-001",
+      "status": "toegewezen",
+      "doel": ["technische"],
+      "aangemaaktOp": "2024-11-05T10:00:00Z",
+      "deadline": "2024-11-20",
+      "uitgevoerdOp": null,
+      "notities": "Inspectie gemeenschappelijke ruimten / galerij"
+    },
+    {
+      "id": "R-2024-004",
+      "pandId": "P-102",
+      "eenheidId": "E-102",
+      "huurderId": "H-003",
+      "inspecteurId": "U-002",
+      "status": "toegewezen",
+      "doel": ["schade", "onderhoud"],
+      "aangemaaktOp": "2024-11-06T09:00:00Z",
+      "deadline": "2024-11-25",
+      "uitgevoerdOp": null,
+      "notities": ""
+    }
+  ],
+
+  "schade": [
+    {
+      "id": "S-001",
+      "rapportId": "R-2024-002",
+      "pandId": "P-PERIM",
+      "eenheidId": "E-PERIM-202",
+      "locatie": "Keuken, achterwand bij aanrecht",
+      "nieuweSchade": true,
+      "soortSchade": "normaal gebruik",
+      "datum": "2024-10-28",
+      "acuteActieVereist": false,
+      "omschrijving": "Lichte waterschade onder de kraan, geen lekkage meer.",
+      "fotos": [
+        "/uploads/P-PERIM/schade-001-a.jpg",
+        "/uploads/P-PERIM/schade-001-b.jpg"
+      ]
+    }
+  ],
+
+  "onderhoud": [
+    {
+      "id": "O-001",
+      "rapportId": "R-2024-002",
+      "pandId": "P-PERIM",
+      "eenheidId": "E-PERIM-202",
+      "locatie": "Galerij, noordzijde bij trappenhuis",
+      "soortOnderhoud": "houtrot",
+      "acuteActieVereist": true,
+      "kostenindicatie": "500-1500",
+      "fotos": ["/uploads/P-PERIM/onderhoud-001-a.jpg"]
+    }
+  ],
+
+  "technischeInstallaties": [
+    {
+      "id": "T-001",
+      "rapportId": "R-2024-002",
+      "pandId": "P-PERIM",
+      "eenheidId": "E-PERIM-202",
+      "locatie": "Zolder, cv-ruimte",
+      "soortInstallatie": "verwarming",
+      "gemeldeStoringen": "Geen klachten gemeld door huurder.",
+      "testprocedureUrl": "/docs/testprocedures/verwarming-cv.pdf",
+      "goedgekeurd": true,
+      "opmerkingen": "Ketel is 6 jaar oud, onderhoudscontract loopt tot 2026.",
+      "fotos": ["/uploads/P-PERIM/technisch-001-a.jpg"]
+    }
+  ],
+
+  "modificaties": [
+    {
+      "id": "M-001",
+      "rapportId": "R-2024-002",
+      "pandId": "P-PERIM",
+      "eenheidId": "E-PERIM-202",
+      "bestaandeSituatieUrl": "/docs/panden/P-PERIM/E-PERIM-202/bestaande-situatie.pdf",
+      "reedsGedocumenteerdeModificatiesUrl": "/docs/panden/P-PERIM/E-PERIM-202/modificaties-bestaand.pdf",
+      "locatie": "Keuken",
+      "uitgevoerdDoor": "aannemer",
+      "beschrijving": "Keuken volledig vernieuwd, aanrecht verplaatst.",
+      "teOndernemenActie": "laten keuren",
+      "opmerkingen": "Bouwtekening ontbreekt; laten keuren door constructeur.",
+      "fotos": ["/uploads/P-PERIM/modificatie-001-a.jpg"]
+    }
+  ],
+
+  "kennisbase": [
+    {
+      "id": "K-001",
+      "titel": "Normblad NEN 2767 - Conditiemeting",
+      "categorie": "normblad",
+      "type": "pdf",
+      "url": "/docs/kennisbase/normblad-nen2767.pdf",
+      "versie": "2.1",
+      "gepubliceerd": "2024-01-15",
+      "beschrijving": "Standaard voor het beoordelen van de onderhoudsconditie van vastgoed."
+    },
+    {
+      "id": "K-002",
+      "titel": "Testprocedure CV-installatie",
+      "categorie": "testprocedure",
+      "type": "pdf",
+      "url": "/docs/kennisbase/testprocedure-verwarming.pdf",
+      "versie": "1.3",
+      "gepubliceerd": "2023-09-01",
+      "beschrijving": "Stappenplan voor inspectie en test van cv-ketels."
+    },
+    {
+      "id": "K-003",
+      "titel": "Testprocedure Elektra (NEN 1010)",
+      "categorie": "testprocedure",
+      "type": "pdf",
+      "url": "/docs/kennisbase/testprocedure-elektra.pdf",
+      "versie": "1.0",
+      "gepubliceerd": "2024-03-10",
+      "beschrijving": "Veiligheidsinspectie van elektrische installaties."
+    },
+    {
+      "id": "K-004",
+      "titel": "Richtlijn Schadeclassificatie",
+      "categorie": "richtlijn",
+      "type": "pdf",
+      "url": "/docs/kennisbase/richtlijn-schadeclassificatie.pdf",
+      "versie": "1.1",
+      "gepubliceerd": "2024-05-20",
+      "beschrijving": "Toelichting op de keuzelijst: moedwillig, slijtage, geweld, normaal gebruik, calamiteit, anders."
+    }
+  ],
+
+  "offertes": [
+    {
+      "id": "Q-2024-001",
+      "rapportId": "R-2024-002",
+      "pandId": "P-PERIM",
+      "eenheidId": "E-PERIM-202",
+      "type": "onderhoud",
+      "omschrijving": "Vervangen houtrot galerij noordzijde",
+      "bedragExclBtw": 1250.00,
+      "btwPercentage": 21,
+      "status": "concept",
+      "aangemaaktOp": "2024-10-28T15:00:00Z",
+      "gerelateerdeItems": ["O-001"]
+    }
+  ],
+
+  "berichten": [
+    {
+      "id": "MSG-2024-001",
+      "rapportId": "R-2024-002",
+      "huurderId": "H-002",
+      "onderwerp": "Uitnodiging herstel waterschade keuken",
+      "inhoud": "Geachte mevrouw Bakker, naar aanleiding van de inspectie op 28 oktober...",
+      "status": "verzonden",
+      "verzondenOp": "2024-10-29T09:00:00Z"
+    }
+  ],
+
+  "meta": {
+    "versie": "1.0.0-demo",
+    "opmerking": "Demo-dataset voor RealEstateCare SPA. In productie vervangen door RESTful API."
+  }
 }
