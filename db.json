@@ -19,11 +19,13 @@
   "users": [
     {
       "id": 1,
+       "username": "b.bos",
       "email": "bigboss@hotmail.com",
       "password": "123456"
     },
     {
       "id": 2,
+       "username": "l.lok",
       "email": "lok@hotmail.com",
       "password": "654321"
     }
